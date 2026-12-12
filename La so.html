@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lập Lá Số Tử Vi</title>
+<script src="https://cloudflare.com"></script>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 10px; background: #fff; color: #222; }
+  .box { background: #fff8fa; border: 1.5px solid #f48fb1; border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+  h2 { text-align: center; color: #ad1457; font-size: 19px; margin: 0 0 12px; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+  .item { display: flex; flex-direction: column; gap: 4px; }
+  label { font-size: 12.5px; font-weight: bold; color: #880e4f; }
+  input, select { padding: 8px; border: 1px solid #f06292; border-radius: 8px; font-size: 14px; background: #fff; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+  button { background: #d63384; color: #fff; border: none; padding: 10px 20px; font-size: 14.5px; font-weight: bold; border-radius: 22px; cursor: pointer; }
+  #btnDl { background: #00796b; display: none; }
+  #status { text-align: center; font-size: 12.5px; color: #666; margin-top: 8px; font-style: italic; }
+  .scroll { overflow-x: auto; margin-top: 10px; }
+  .board { min-width: 680px; border: 2px solid #880e4f; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, minmax(138px, auto)); gap: 1px; background: #880e4f; }
+  .cung { background: #fffdf9; padding: 5px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11.5px; }
+  .c-top { display: flex; justify-content: space-between; border-bottom: 1px dashed #e0c3cc; padding-bottom: 2px; font-weight: bold; }
+  .c-chi { color: #6a1b9a; }
+  .c-ten { color: #b71c1c; text-transform: uppercase; }
+  .than { background: #ad1457; color: #fff; padding: 0 3px; border-radius: 3px; font-size: 9.5px; margin-left: 2px; }
+  .chinh { text-align: center; font-weight: bold; font-size: 12.5px; color: #c62828; margin: 3px 0; }
+  .phu { display: flex; justify-content: space-between; gap: 3px; font-size: 11px; line-height: 1.3; flex: 1; }
+  .tot { color: #1565c0; }
+  .xau { color: #424242; }
+  .c-bot { display: flex; justify-content: space-between; border-top: 1px dashed #e0c3cc; padding-top: 2px; font-size: 10.5px; color: #555; font-weight: bold; }
+  .thienban { grid-column: 2 / 4; grid-row: 2 / 4; background: #fff5f8; padding: 10px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .tb-t { font-size: 15px; font-weight: bold; color: #ad1457; margin-bottom: 5px; }
+  .tb-b { font-size: 12.5px; line-height: 1.55; text-align: left; margin: 0 auto; }
+  .lg { margin-top: 15px; display: none; }
+  .lg-card { background: #fff; border-left: 4px solid #d63384; padding: 11px 13px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); font-size: 13.5px; line-height: 1.55; }
+  .lg-h { font-weight: bold; color: #ad1457; font-size: 15px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Lập Lá Số Tử Vi & Luận Giải</h2>
+  <div class="grid">
+    <div class="item"><label>Họ và Tên</label><input type="text" id="name" value="Độc giả Thơ Nguyễn Duy Sắc"></div>
+    <div class="item"><label>Giới tính</label><select id="gender"><option value="1">Nam</option><option value="-1">Nữ</option></select></div>
+    <div class="item"><label>Ngày sinh (Âm)</label><select id="day"></select></div>
+    <div class="item"><label>Tháng sinh (Âm)</label><select id="month"></select></div>
+    <div class="item"><label>Năm sinh (Dương)</label><select id="year"></select></div>
+    <div class="item"><label>Giờ sinh</label>
+      <select id="hour">
+        <option value="0">Tý (23h-01h)</option><option value="1">Sửu (01h-03h)</option><option value="2">Dần (03h-05h)</option>
+        <option value="3">Mão (05h-07h)</option><option value="4">Thìn (07h-09h)</option><option value="5">Tỵ (09h-11h)</option>
+        <option value="6" selected>Ngọ (11h-13h)</option><option value="7">Mùi (13h-15h)</option><option value="8">Thân (15h-17h)</option>
+        <option value="9">Dậu (17h-19h)</option><option value="10">Tuất (19h-21h)</option><option value="11">Hợi (21h-23h)</option>
+      </select>
+    </div>
+  </div>
+  <div class="btns">
+    <button type="button" onclick="run()">Lập Lá Số & Luận Giải</button>
+    <button type="button" id="btnDl" onclick="dl()">Tải Ảnh Lá Số (.PNG)</button>
+  </div>
+  <div id="status">Đang tải dữ liệu Tử Vi...</div>
+</div>
+
+<div id="scroll" class="scroll" style="display:none;"><div id="board" class="board"></div></div>
+<div id="lg" class="lg"><h2>Luận Giải Chi Tiết</h2><div id="lgList"></div></div>
+
+<script>
+var CAN = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+var CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+var CUNGS = ["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc","Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
+var NAP = {"Giáp Tý":"Hải Trung Kim","Ất Sửu":"Hải Trung Kim","Bính Dần":"Lư Trung Hỏa","Đinh Mão":"Lư Trung Hỏa","Mậu Thìn":"Đại Lâm Mộc","Kỷ Tỵ":"Đại Lâm Mộc","Canh Ngọ":"Lộ Bàng Thổ","Tân Mùi":"Lộ Bàng Thổ","Nhâm Thân":"Kiếm Phong Kim","Quý Dậu":"Kiếm Phong Kim","Giáp Tuất":"Sơn Đầu Hỏa","Ất Hợi":"Sơn Đầu Hỏa","Bính Tý":"Giản Hạ Thủy","Đinh Sửu":"Giản Hạ Thủy","Mậu Dần":"Thành Đầu Thổ","Kỷ Mão":"Thành Đầu Thổ","Canh Thìn":"Bạch Lạp Kim","Tân Tỵ":"Bạch Lạp Kim","Nhâm Ngọ":"Dương Liễu Mộc","Quý Mùi":"Dương Liễu Mộc","Giáp Thân":"Tuyền Trung Thủy","Ất Dậu":"Tuyền Trung Thủy","Bính Tuất":"Ốc Thượng Thổ","Đinh Hợi":"Ốc Thượng Thổ","Mậu Tý":"Tích Lịch Hỏa","Kỷ Sửu":"Tích Lịch Hỏa","Canh Dần":"Tùng Bách Mộc","Tân Mão":"Tùng Bách Mộc","Nhâm Thìn":"Trường Lưu Thủy","Quý Tỵ":"Trường Lưu Thủy","Giáp Ngọ":"Sa Trung Kim","Ất Mùi":"Sa Trung Kim","Bính Thân":"Sơn Hạ Hỏa","Đinh Dậu":"Sơn Hạ Hỏa","Mậu Tuất":"Bình Địa Mộc","Kỷ Hợi":"Bình Địa Mộc","Canh Tý":"Bích Thượng Thổ","Tân Sửu":"Bích Thượng Thổ","Nhâm Dần":"Kim Bạch Kim","Quý Mão":"Kim Bạch Kim","Giáp Thìn":"Phúc Đăng Hỏa","Ất Tỵ":"Phúc Đăng Hỏa","Bính Ngọ":"Thiên Hà Thủy","Đinh Mùi":"Thiên Hà Thủy","Mậu Thân":"Đại Trạch Thổ","Kỷ Dậu":"Đại Trạch Thổ","Canh Tuất":"Thoa Xuyến Kim","Tân Hợi":"Thoa Xuyến Kim","Nhâm Tý":"Tang Đố Mộc","Quý Sửu":"Tang Đố Mộc","Giáp Dần":"Đại Khê Thủy","Ất Mão":"Đại Khê Thủy","Bính Thìn":"Sa Trung Thổ","Đinh Tỵ":"Sa Trung Thổ","Mậu Ngọ":"Thiên Thượng Hỏa","Kỷ Mùi":"Thiên Thượng Hỏa","Canh Thân":"Thạch Lựu Mộc","Tân Dậu":"Thạch Lựu Mộc","Nhâm Tuất":"Đại Hải Thủy","Quý Hợi":"Đại Hải Thủy"};
+
+var dEl = document.getElementById('day'), mEl = document.getElementById('month'), yEl = document.getElementById('year');
+for (var i = 1; i <= 30; i++) dEl.innerHTML += '<option value="' + i + '"' + (i === 15 ? ' selected' : '') + '>Ngày ' + i + '</option>';
+for (var j = 1; j <= 12; j++) mEl.innerHTML += '<option value="' + j + '"' + (j === 6 ? ' selected' : '') + '>Tháng ' + j + '</option>';
+for (var y = 1930; y <= 2035; y++) yEl.innerHTML += '<option value="' + y + '"' + (y === 1990 ? ' selected' : '') + '>' + y + ' (' + CAN[(y - 4) % 10] + ' ' + CHI[(y - 4) % 12] + ')</option>';
+
+var DB = [];
+function flat(o, p) {
+  if (typeof o === 'string' && o.trim().length > 5) DB.push((p ? p + ': ' : '') + o.trim());
+  else if (Array.isArray(o)) o.forEach(function(x) { flat(x, p); });
+  else if (o && typeof o === 'object') Object.keys(o).forEach(function(k) { flat(o[k], p ? p + ' - ' + k : k); });
+}
+
+fetch('https://jsdelivr.net')
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    flat(d, '');
+    document.getElementById('status').innerText = 'Sẵn sàng! Đã kết nối ' + DB.length + ' mục dữ liệu Tử Vi.';
+  })
+  .catch(function() {
+    document.getElementById('status').innerText = 'Sẵn sàng lập lá số!';
+  });
+
+function m12(n) { return ((n % 12) + 12) % 12; }
+
+function run() {
+  var nm = document.getElementById('name').value.trim() || 'Ẩn Danh';
+  var gd = parseInt(document.getElementById('gender').value, 10);
+  var d = parseInt(dEl.value, 10);
+  var m = parseInt(mEl.value, 10);
+  var y = parseInt(yEl.value, 10);
+  var h = parseInt(document.getElementById('hour').value, 10);
+
+  var cI = (y - 4) % 10, zI = (y - 4) % 12;
+  var cc = CAN[cI] + ' ' + CHI[zI], na = NAP[cc] || '';
+  var thuan = ((cI % 2 === 0 && gd === 1) || (cI % 2 !== 0 && gd === -1)) ? 1 : -1;
+  var menh = m12(2 + m - 1 - h), than = m12(2 + m - 1 + h);
+  var s = (Math.floor(cI / 2) + 1) + [1,1,2,2,3,3,1,1,2,2,3,3][menh];
+  if (s > 5) s -= 5;
+  var cucV = [0,4,2,6,5,3][s];
+  var cucN = ['','Kim Tứ Cục','Thủy Nhị Cục','Hỏa Lục Cục','Thổ Ngũ Cục','Mộc Tam Cục'][s];
+
+  var c = [];
+  for (var i = 0; i < 12; i++) c.push({ chi: CHI[i], ten: '', than: i === than, ct: [], tot: [], xau: [], dv: 0 });
+  for (var i = 0; i < 12; i++) {
+    var idx = m12(menh - i);
+    c[idx].ten = CUNGS[i];
+    c[idx].dv = cucV + m12((idx - menh) * thuan) * 10;
+  }
+
+  var th = Math.floor(d / cucV), du = d % cucV, bu = du === 0 ? 0 : cucV - du;
+  if (du !== 0) th++;
+  var tv = m12(2 + th - 1);
+  if (bu > 0) tv = bu % 2 === 1 ? m12(tv - bu) : m12(tv + bu);
+
+  c[tv].ct.push('Tử Vi'); c[m12(tv - 1)].ct.push('Thiên Cơ'); c[m12(tv - 3)].ct.push('Thái Dương');
+  c[m12(tv - 4)].ct.push('Vũ Khúc'); c[m12(tv - 5)].ct.push('Thiên Đồng'); c[m12(tv - 8)].ct.push('Liêm Trinh');
+  var tp = m12(4 - tv);
+  c[tp].ct.push('Thiên Phủ'); c[m12(tp + 1)].ct.push('Thái Âm'); c[m12(tp + 2)].ct.push('Tham Lang');
+  c[m12(tp + 3)].ct.push('Cự Môn'); c[m12(tp + 4)].ct.push('Thiên Tướng'); c[m12(tp + 5)].ct.push('Thiên Lương');
+  c[m12(tp + 6)].ct.push('Thất Sát'); c[m12(tp + 10)].ct.push('Phá Quân');
+
+  c[m12(4 + m - 1)].tot.push('Tả Phụ'); c[m12(10 - (m - 1))].tot.push('Hữu Bật');
+
+c[m12(10 - h)].tot.push('Văn Xương'); c[m12(4 + h)].tot.push('Văn Khúc');
+c[m12(11 - h)].xau.push('Địa Không'); c[m12(11 + h)].xau.push('Địa Kiếp');
+var lt = [2,3,5,6,5,6,8,9,11,0][cI];
+c[lt].tot.push('Lộc Tồn'); c[m12(lt + 1)].xau.push('Kình Dương'); c[m12(lt - 1)].xau.push('Đà La');
+var cells = [[1,1,5],[1,2,6],[1,3,7],[1,4,8],[2,1,4],[2,4,9],[3,1,3],[3,4,10],[4,1,2],[4,2,1],[4,3,0],[4,4,11]];
+var html = '';
+for (var k = 0; k < cells.length; k++) {
+var r = cells[k][0], col = cells[k][1], idxC = cells[k][2], it = c[idxC];
+var thanTag = it.than ? 'THÂN' : '';
+html += '' +
+'' + it.chi + '' + it.ten + thanTag + '' +
+'' + (it.ct.join(' - ') || 'Vô Chính Diệu') + '' +
+'' + it.tot.join('
+') + '' + it.xau.join('
+') + '' +
+'ĐV: ' + it.dv + '' + it.chi + '';
+}
+html += 'LÁ SỐ TỬ VI ĐẨU SỐ' +
+'Họ tên: ' + nm + '
+' +
+'Năm sinh: ' + y + ' (' + cc + ')
+' +
+'Âm lịch: ' + d + '/' + m + ' - Giờ ' + CHI[h] + '
+' +
+'Bản Mệnh: ' + na + '
+' +
+'Cục: ' + cucN + '
+' +
+'Mệnh: ' + CHI[menh] + ' | Thân: ' + CHI[than] + '';
+document.getElementById('board').innerHTML = html;
+document.getElementById('scroll').style.display = 'block';
+document.getElementById('btnDl').style.display = 'inline-block';
+var lgHtml = '1. Tổng Quan (' + cc + ' - ' + na + ')Đương số tuổi ' + cc + ', nạp âm ' + na + ', an mệnh theo ' + cucN + '.';
+var listC = ['Mệnh','Phu Thê','Tài Bạch','Quan Lộc','Phúc Đức','Điền Trạch'];
+for (var n = 0; n < listC.length; n++) {
+var ten = listC[n];
+var it = c.find(function(x) { return x.ten === ten; });
+var stars = it.ct.concat(it.tot, it.xau);
+var f = [];
+stars.forEach(function(st) {
+var mList = DB.filter(function(t) { return t.toLowerCase().indexOf(st.toLowerCase()) !== -1 && t.toLowerCase().indexOf(ten.toLowerCase()) !== -1; }).slice(0, 2);
+f = f.concat(mList);
+});
+f = Array.from(new Set(f)).slice(0, 3);
+lgHtml += '' + (n + 2) + '. Cung ' + ten + ' tại ' + it.chi + ' (' + (it.ct.join(', ') || 'Vô Chính Diệu') + ')' +
+'Các sao hội tụ: ' + stars.join(', ') + '.
+
+' +
+(f.length ? f.map(function(x) { return '• ' + x; }).join('
+
+') : '• Cần xét thêm các sao chiếu từ tam phương tứ chính để định cát hung.') + '';
+}
+document.getElementById('lg').style.display = 'block';
+document.getElementById('lgList').innerHTML = lgHtml;
+}
+function dl() {
+html2canvas(document.getElementById('board'), { scale: 2, backgroundColor: '#fffdf9' }).then(function(cv) {
+var a = document.createElement('a');
+a.download = 'la-so-tu-vi.png';
+a.href = cv.toDataURL('image/png');
+a.click();
+});
+}
+
+</script>
